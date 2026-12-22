@@ -9,21 +9,25 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as RegisterRouteImport } from './routes/register'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as AuthedRouteImport } from './routes/_authed'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ApiImageProxyRouteImport } from './routes/api/image-proxy'
+import { Route as AuthedRouteImport } from './routes/_authed'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as RegisterRouteImport } from './routes/register'
 import { Route as AuthedDashboardRouteImport } from './routes/_authed.dashboard'
-import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as ApiImageProxyRouteImport } from './routes/api/image-proxy'
 import { Route as AuthedCardsCardIdRouteImport } from './routes/_authed.cards.$cardId'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as AuthedBrowseGameIndexRouteImport } from './routes/_authed.browse.$game.index'
-import { Route as AuthedCatalogGameCardIdRouteImport } from './routes/_authed.catalog.$game.$cardId'
 import { Route as AuthedBrowseGameSetIdRouteImport } from './routes/_authed.browse.$game.$setId'
+import { Route as AuthedCatalogGameCardIdRouteImport } from './routes/_authed.catalog.$game.$cardId'
 
-const RegisterRoute = RegisterRouteImport.update({
-  id: '/register',
-  path: '/register',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthedRoute = AuthedRouteImport.update({
+  id: '/_authed',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -31,18 +35,9 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthedRoute = AuthedRouteImport.update({
-  id: '/_authed',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiImageProxyRoute = ApiImageProxyRouteImport.update({
-  id: '/api/image-proxy',
-  path: '/api/image-proxy',
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthedDashboardRoute = AuthedDashboardRouteImport.update({
@@ -50,9 +45,9 @@ const AuthedDashboardRoute = AuthedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthedRoute,
 } as any)
-const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
-  id: '/api/auth/$',
-  path: '/api/auth/$',
+const ApiImageProxyRoute = ApiImageProxyRouteImport.update({
+  id: '/api/image-proxy',
+  path: '/api/image-proxy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthedCardsCardIdRoute = AuthedCardsCardIdRouteImport.update({
@@ -60,19 +55,24 @@ const AuthedCardsCardIdRoute = AuthedCardsCardIdRouteImport.update({
   path: '/cards/$cardId',
   getParentRoute: () => AuthedRoute,
 } as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthedBrowseGameIndexRoute = AuthedBrowseGameIndexRouteImport.update({
   id: '/browse/$game/',
   path: '/browse/$game/',
   getParentRoute: () => AuthedRoute,
 } as any)
-const AuthedCatalogGameCardIdRoute = AuthedCatalogGameCardIdRouteImport.update({
-  id: '/catalog/$game/$cardId',
-  path: '/catalog/$game/$cardId',
-  getParentRoute: () => AuthedRoute,
-} as any)
 const AuthedBrowseGameSetIdRoute = AuthedBrowseGameSetIdRouteImport.update({
   id: '/browse/$game/$setId',
   path: '/browse/$game/$setId',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const AuthedCatalogGameCardIdRoute = AuthedCatalogGameCardIdRouteImport.update({
+  id: '/catalog/$game/$cardId',
+  path: '/catalog/$game/$cardId',
   getParentRoute: () => AuthedRoute,
 } as any)
 
@@ -165,18 +165,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/register': {
-      id: '/register'
-      path: '/register'
-      fullPath: '/register'
-      preLoaderRoute: typeof RegisterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authed': {
@@ -186,18 +179,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/image-proxy': {
-      id: '/api/image-proxy'
-      path: '/api/image-proxy'
-      fullPath: '/api/image-proxy'
-      preLoaderRoute: typeof ApiImageProxyRouteImport
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authed/dashboard': {
@@ -207,11 +200,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedDashboardRouteImport
       parentRoute: typeof AuthedRoute
     }
-    '/api/auth/$': {
-      id: '/api/auth/$'
-      path: '/api/auth/$'
-      fullPath: '/api/auth/$'
-      preLoaderRoute: typeof ApiAuthSplatRouteImport
+    '/api/image-proxy': {
+      id: '/api/image-proxy'
+      path: '/api/image-proxy'
+      fullPath: '/api/image-proxy'
+      preLoaderRoute: typeof ApiImageProxyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authed/cards/$cardId': {
@@ -221,6 +214,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedCardsCardIdRouteImport
       parentRoute: typeof AuthedRoute
     }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authed/browse/$game/': {
       id: '/_authed/browse/$game/'
       path: '/browse/$game'
@@ -228,18 +228,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedBrowseGameIndexRouteImport
       parentRoute: typeof AuthedRoute
     }
-    '/_authed/catalog/$game/$cardId': {
-      id: '/_authed/catalog/$game/$cardId'
-      path: '/catalog/$game/$cardId'
-      fullPath: '/catalog/$game/$cardId'
-      preLoaderRoute: typeof AuthedCatalogGameCardIdRouteImport
-      parentRoute: typeof AuthedRoute
-    }
     '/_authed/browse/$game/$setId': {
       id: '/_authed/browse/$game/$setId'
       path: '/browse/$game/$setId'
       fullPath: '/browse/$game/$setId'
       preLoaderRoute: typeof AuthedBrowseGameSetIdRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/catalog/$game/$cardId': {
+      id: '/_authed/catalog/$game/$cardId'
+      path: '/catalog/$game/$cardId'
+      fullPath: '/catalog/$game/$cardId'
+      preLoaderRoute: typeof AuthedCatalogGameCardIdRouteImport
       parentRoute: typeof AuthedRoute
     }
   }
